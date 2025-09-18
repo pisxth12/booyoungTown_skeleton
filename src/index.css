@@ -1,0 +1,157 @@
+/* 1️⃣ Import Google Fonts first */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* 2️⃣ Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3️⃣ Global styles */
+* {
+    font-family: 'Rubik', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.desktop_view > .list_desktop_view {
+    padding: 5px 20px;
+    transition: all 300ms ease-in-out;
+}
+
+.desktop_view {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    transition: all 300ms ease-in-out;
+}
+
+.border_hover {
+    height: 3px;
+    background-color: black;
+    width: 0;
+    left: 0;
+    transition: all 300ms ease-in-out;
+}
+
+.dropdown {
+    transition: all 300ms ease-in-out;
+}
+
+.dropdown:active {
+    height: fit-content;
+}
+
+.dropdown_list {
+    height: fit-content;
+}
+
+.h1_banner {
+    font-weight: 600;
+    color: rgba(251, 251, 255, 2);
+    text-align: start;
+}
+
+.p_banner {
+    font-weight: bold;
+    text-align: start;
+}
+
+.list_hover_move {
+    transition: all 300ms ease-in-out;
+}
+
+.list_hover_move:hover > .move_list {
+    color: rgb(251, 214, 30);
+    transform: translateX(10px) !important;
+    transition: all 300ms ease-in-out;
+    padding: 0 0 0 10px;
+}
+
+/* Parent horizontal menu */
+.desktop_view {
+  display: flex;
+  gap: 1.25rem; /* gap-5 */
+  font-size: 1.125rem; /* text-lg */
+  font-weight: bold;
+}
+
+/* Menu item */
+.desktop_view li {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Menu button span */
+.desktop_view li > span {
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  cursor: pointer;
+}
+
+/* Dropdown submenu */
+.desktop_view li ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 250px;
+  padding: 0.75rem; /* p-3 */
+  background-color: #ffffff; /* bg-slate-200 */
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition: all 0.3s ease-in-out;
+  z-index: 30;
+}
+
+/* Show dropdown on hover */
+.desktop_view li:hover ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Dropdown links */
+.desktop_view li ul a {
+  font-size: 1.125rem; /* text-lg */
+  padding: 0.25rem 0; /* py-1 */
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Link hover effect */
+.desktop_view li ul a:hover {
+  padding-left: 1rem; /* hover:ps-4 */
+  color: rgb(168, 168, 168);
+}
+
+/* Border hover effect */
+.border_hover {
+  height: 3px;
+  background-color: black;
+  width: 0;
+  left: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.desktop_view li:hover .border_hover {
+  background-color: #000000;
+  width: 100%;
+}
+
+.textContent{
+    background-color: rgba(0, 0, 0, 0.404);
+}
+.title_page_h1{
+    padding: 20px 100px;
+    border-radius: 30px 0;
+    background-color: #2783c4;
+}
+.backdrop_img {
+  background-color: rgba(255, 0, 0, 0.5) !important; /* ពណ៌ក្រហមថ្លា */
+  backdrop-filter: blur(20px);
+}
