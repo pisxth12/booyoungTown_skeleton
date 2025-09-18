@@ -92,15 +92,110 @@ const [openDropdown, setOpenDropdown] = useState(null);
         
          <div className={`page-content items-center lg:hidden w-full absolute z-40 dropdown bg-white
                ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
-                    <ul className="flex flex-col text-lg font-bold p-4 w-[75%] bg-red-400 mx-auto dropdown_list ">
-                                    <Link className='py-2 border-2' onClick={()=>setIsOpen(false)} to="/">Home</Link> 
-                                    <Link className='py-2 border-2' onClick={()=>setIsOpen(false)} to="/about">About</Link> 
-                                    <Link className='py-2 border-2' onClick={()=>setIsOpen(false)} to="/residentail">Residentail</Link> 
+                    <ul className="flex flex-col text-lg font-bold p-4 w-[75%] mx-auto dropdown_list ">
+                                    <Link className='py-2 border-2 hover:bg-slate-100' onClick={()=>setIsOpen(false)} to="/">Home</Link> 
+                                    {/* <Link className='py-2 border-2 hover:bg-slate-100' onClick={()=>setIsOpen(false)} to="/about">About</Link>  */}
+                                 <li className="border-2 flex flex-col">
+                                            <div className="flex justify-between items-center">
+                                                <div
+                                                className="py-2 block flex-1 hover:bg-slate-100"
+                                                >
+                                                About
+                                                </div>
+
+                                                <button className="px-4" onClick={() =>setOpenDropdown(openDropdown === "current" ? null : "current")}>
+                                                +
+                                                </button>
+                                            </div>
+
+                                            {/* Conditional Dropdown row */}
+                                            {openDropdown === "current" && (
+                                                <div className="border-2">
+                                                    <div className="hover:bg-slate-100 py-2 px-4">
+                                                    <Link
+                                                        className="block"
+                                                        to="/about/message"
+                                                        onClick={() => setOpenDropdown(null)}
+                                                    >
+                                                        Message
+                                                    </Link>
+                                                    </div>
+                                                    <div className="hover:bg-slate-100 py-2 px-4">
+                                                    <Link
+                                                        className="block"
+                                                        to="/about/factsheet"
+                                                        onClick={() => setOpenDropdown(null)}
+                                                    >
+                                                        FactSheet
+                                                    </Link>
+                                                    </div>
+                                                     <div className="hover:bg-slate-100 py-2 px-4">
+                                                        <Link className='block' to="/about/enviroment"
+                                                        onClick={()=>setIsOpen(false)}
+                                                        >
+                                                        Enviroment
+                                                        </Link>
+
+                                                    </div>
+
+                                                </div>
+                                                )}
+
+                                            </li>
+
+
+
+                                    <li>
+                                        <div className="flex justify-between items-center">
+                                            <div className="py-2 block flex-1 hover:bg-slate-100 border-2">
+                                            Residential
+                                            </div>
+                                            <button
+                                            className="px-4"
+                                            onClick={() =>
+                                                setOpenDropdown(openDropdown === "residential" ? null : "residential")
+                                            }
+                                            >
+                                            +
+                                            </button>
+                                        </div>
+
+                                        {openDropdown === "residential" && (
+                                            <div className="border-2">
+                                            <div className="flex justify-between items-center">
+                                                <Link
+                                                className="py-2 block flex-1 hover:bg-slate-100"
+                                                onClick={() => setIsOpen(false)}
+                                                to="/residential/building"
+                                                >
+                                                Building
+                                                </Link>
+                                            </div>
+                                            <div className="flex justify-between items-center">
+                                               <Link  className="py-2 block flex-1 hover:bg-slate-100"
+                                               onClick={()=>setIsOpen(false)}
+                                               to="/residential/unit_type"
+                                               >Unit Type</Link>
+                                            </div>
+                                            <div className="flex justify-between items-center">
+                                               <Link  className="py-2 block flex-1 hover:bg-slate-100"
+                                               onClick={()=>setIsOpen(false)}
+                                               to="/residential/wide_area_vr"
+                                               >
+                                                Wide area AR
+                                               </Link>
+                                            </div>
+                                            
+                                           
+                                            </div>
+                                        )}
+                                        </li>
+
                                    
                                     <li className="border-2 flex flex-col">
                                             <div className="flex justify-between items-center">
                                                 <Link
-                                                className="py-2 bg-blue-400 block flex-1"
+                                                className="py-2 block flex-1 hover:bg-slate-100"
                                                 to="/commercial/booyoung_town_mall"
                                                 onClick={() => setIsOpen(false)}
                                                 >
@@ -117,9 +212,9 @@ const [openDropdown, setOpenDropdown] = useState(null);
                                                 </button>
                                             </div>
 
-                                            {/* Conditional Dropdown row */}
+                                        
                                             {openDropdown === "commercial" && (
-                                                <div className="bg-blue-200 py-2 px-4">
+                                                <div className="hover:bg-slate-100 py-2 px-4 border-2">
                                                 <Link
                                                     className="block"
                                                     to="/commercial/booyoung_town_mall"
@@ -127,11 +222,13 @@ const [openDropdown, setOpenDropdown] = useState(null);
                                                 >
                                                     Booyoung Town Mall
                                                 </Link>
+                                                
                                                 </div>
                                             )}
+                                           
                                             </li>
                                  
-                                    <Link className='py-2 border-2'  onClick={()=>setIsOpen(false)} to="/contactUs">Contact us</Link>
+                                    <Link className='py-2 border-2 hover:bg-slate-100'  onClick={()=>setIsOpen(false)} to="/contactUs">Contact us</Link>
                    </ul>
                 </div>
 
