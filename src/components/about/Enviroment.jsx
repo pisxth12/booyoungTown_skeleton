@@ -1,13 +1,43 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react';
+import './Enviroment.css';
+import EviromentUnit from './EviromentUnit';
+import EviromentParking from './EviromentParking';
+import EviromentField from './EviromentField';
 
 const Enviroment = () => {
-  return (
-    <div className='h-screen w-screen bg-red-400'>
-Lorem ipsum dolor sit amet consectetur, adipisicing elit. Modi possimus asperiores officia expedita quibusdam fugit nisi dolorum porro maxime dolores deserunt minus, ratione deleniti explicabo pariatur in eligendi reiciendis ullam dignissimos a? Soluta, exercitationem tempore minus perspiciatis adipisci laudantium beatae nulla fugit mollitia ipsam necessitatibus sint, ratione corporis odit iusto et. Voluptatem distinctio quae iste eligendi tenetur iusto nisi cupiditate dolor vel doloribus incidunt tempora possimus aperiam ad quo eaque nobis iure aut nam, modi qui? Tenetur dolorum eveniet reiciendis asperiores sed iusto amet modi, minima incidunt hic quidem, autem fugiat, eos maxime blanditiis quod voluptatibus sit! Assumenda, molestias numquam?
+  const [isOption, setIsOption] = useState(null);
+  useEffect(()=>{
+    setIsOption("unit")
+  },[])
 
-      
+
+
+return(
+  <div>
+    <div className="option flex justify-center">
+      <div className="option_clcik overflow-hidden rounded-ss-3xl rounded-ee-3xl max-w-[300px] w-full flex justify-between h-[80px] items-center">
+       <button
+           onClick={() => setIsOption("unit")}
+              className={`${isOption === 'unit' ? 'bg-black text-white' : 'bg-white text-black'} rounded-ss-3xl px-4 h-full cursor-pointer my-auto flex items-center justify-center w-1/2 text-center border-2 units`}
+            >
+              Units
+            </button>
+
+            <button
+              onClick={() => setIsOption("parking")}
+              className={`${isOption === 'parking' ? 'bg-black text-white' : 'bg-white text-black'} rounded-ee-3xl px-4 h-full cursor-pointer my-auto flex items-center justify-center w-1/2 text-center border-2 parking`}
+            >
+              Parking
+            </button>
+
+      </div>
+
     </div>
-  )
+    <div className="prop">
+        <EviromentField setIsOption={setIsOption} isOption={isOption}/>
+      </div>
+  </div>
+)
 }
 
-export default Enviroment
+export default Enviroment;
